@@ -107,3 +107,63 @@ int tcp_request(const char *ip, const char *port, const char *msg, char *buffer,
     close(fd);
     return total;
 }
+
+
+int write_all(int fd, const void *buf, size_t len) {
+    const char *p = buf;
+    while (len > 0) {
+        ssize_t n = write(fd, p, len);
+        if (n == 1 && errno == EINTR) continue;
+        if (n <= 0) return -1;
+        p += n;
+        len -= n;
+    }
+    return 0;
+}
+
+
+int read_word(int fd, char *buf, size_t max) {
+    size_t i = 0;
+    buf[0] = '\0';
+    while (1) {
+        char c;
+        ssize_t n = read(fd, &c, 1);
+        if (n == -1 && errno == EINTR) continue;
+        if (n <= 0) { buf[i] = '\0'; return -1; }
+        if (c == ' ' || c == '\n') {
+            buf[i] = '\0';
+            return c;
+        }
+        if (i + 1 >= max) { buf[i] = '\0'; return -1; }
+        buf[i++] = c;
+    }
+}
+
+
+int tcp_connect(const char *ip, const char *port) {
+    struct addrinfo hints, *res;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+
+    int err = getaddrinfo(ip, port, &hints, &res);
+    if (err != 0) {
+        fprintf(stderr, "getaddrinfo: %s\n", gai_strerror(err));
+        return -1;
+    }
+    int fd = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
+    if (fd == -1) { perror("socket"); freeaddrinfo(res); return -1; }
+
+    struct timeval tv = {5, 0};
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+
+    if (connect(fd, res->ai_addr, res->ai_addrlen) == -1) {
+        perror("connect");
+        freeaddrinfo(res);
+        close(fd);
+        return -1;
+    }
+    freeaddrinfo(res);
+    return fd;
+}
