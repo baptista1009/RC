@@ -1,8 +1,8 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g -MMD -MP \
-         -I. -Ivalidate -Iargs -Inet -Iauth -Iresources
+         -I. -Ivalidate -Iargs -Inet -Iauth -Iresources -Ip2p
 
-SRCS = main/main.c $(wildcard validate/*.c args/*.c net/*.c auth/*.c resources/*.c)
+SRCS = main/main.c $(wildcard validate/*.c args/*.c net/*.c auth/*.c resources/*.c p2p/*.c)
 OBJS = $(SRCS:.c=.o)
 
 all: user

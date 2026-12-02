@@ -3,7 +3,7 @@
 #include "validate.h"
 
 void print_usage(char *program_name) {
-    fprintf(stderr, "Uso: %s -m peerport [-n DSIP] [-p DSport]\n", program_name);
+    fprintf(stderr, "Usage: %s -m peerport [-n DSIP] [-p DSport]\n", program_name);
 }
 
 void process_arguments(int argc, char *argv[], char **peerport, char **ds_ip, char **ds_port) {
@@ -20,6 +20,11 @@ void process_arguments(int argc, char *argv[], char **peerport, char **ds_ip, ch
         }
     }
 
+    if (optind < argc) {        /* argumentos a mais, ex: ./user -m 58001 lixo */
+        fprintf(stderr, "Error: unexpected argument '%s'.\n", argv[optind]);
+        print_usage(argv[0]);
+        exit(EXIT_FAILURE);
+    }
     if (*peerport == NULL) {
         fprintf(stderr, "Error: the peer port is required.\n");
         print_usage(argv[0]);

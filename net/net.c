@@ -44,6 +44,8 @@ ssize_t send_request(int fd, struct addrinfo *res, const char *msg, char *buffer
     if (n == -1) {
         if (errno == EAGAIN || errno == EWOULDBLOCK)
             printf("Timeout: no reply from DS.\n");
+        else if (errno == EINTR)
+            printf("Request interrupted.\n");
         else
             perror("recvfrom");
         return -1;
@@ -113,7 +115,7 @@ int write_all(int fd, const void *buf, size_t len) {
     const char *p = buf;
     while (len > 0) {
         ssize_t n = write(fd, p, len);
-        if (n == 1 && errno == EINTR) continue;
+        if (n == -1 && errno == EINTR) continue;
         if (n <= 0) return -1;
         p += n;
         len -= n;
