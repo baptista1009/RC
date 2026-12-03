@@ -14,8 +14,6 @@
 #include <netdb.h>
 #include <signal.h>
 
-/* Posto a 1 pelo handler de SIGINT (Ctrl-C); o ciclo principal ve-o e termina
-   de forma limpa (fazendo logout se for preciso). Definido em main.c. */
 extern volatile sig_atomic_t g_interrupted;
 
 #define DEFAULT_DS_IP   "193.136.138.142"  /* IP do "tejo" */

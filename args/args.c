@@ -20,7 +20,7 @@ void process_arguments(int argc, char *argv[], char **peerport, char **ds_ip, ch
         }
     }
 
-    if (optind < argc) {        /* argumentos a mais, ex: ./user -m 58001 lixo */
+    if (optind < argc) {
         fprintf(stderr, "Error: unexpected argument '%s'.\n", argv[optind]);
         print_usage(argv[0]);
         exit(EXIT_FAILURE);

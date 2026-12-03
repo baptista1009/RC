@@ -135,9 +135,6 @@ void handle_logout(int fd, struct addrinfo *res, Session *session) {
         RLO_response(response, session);
 }
 
-/* Logout feito pela propria aplicacao quando termina com sessao aberta
-   (Ctrl-C ou fim do input), para o DS nao continuar a anunciar este
-   utilizador como disponivel (AVL) depois de o programa ter fechado. */
 void auto_logout(int fd, struct addrinfo *res, Session *session) {
     if (!session->logged_in) return;
     printf("Logging out user %s before closing...\n", session->uid);

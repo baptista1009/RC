@@ -54,8 +54,6 @@ ssize_t send_request(int fd, struct addrinfo *res, const char *msg, char *buffer
     return n;
 }
 
-/* Pedido TCP ao DS: liga, envia msg, le ate '\n' ou fim da ligacao.
-   write()/read() podem transferir menos bytes, por isso ha ciclos. */
 int tcp_request(const char *ip, const char *port, const char *msg, char *buffer, int buffer_size) {
     struct addrinfo hints, *res;
     memset(&hints, 0, sizeof(hints));
@@ -101,9 +99,9 @@ int tcp_request(const char *ip, const char *port, const char *msg, char *buffer,
             close(fd);
             return -1;
         }
-        if (n == 0) break;                      /* DS fechou a ligacao */
+        if (n == 0) break;
         total += n;
-        if (buffer[total - 1] == '\n') break;   /* mensagem completa */
+        if (buffer[total - 1] == '\n') break;
     }
     buffer[total] = '\0';
     close(fd);

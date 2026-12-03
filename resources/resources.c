@@ -27,7 +27,6 @@ static void RRM_response(char *buffer) {
     else printf("Unknown reply from DS: %s\n", status);
 }
 
-/* RLS status [filename]* */
 static void RLS_response(char *buffer) {
     const char *sep = " \t\r\n";
     char *save = NULL;
@@ -47,7 +46,6 @@ static void RLS_response(char *buffer) {
     if (i == 0) printf("  (empty list)\n");
 }
 
-/* RVR status [UID Fsize label publication_time availability]* */
 static void RVR_response(char *buffer, const char *filename) {
     const char *sep = " \t\r\n";
     char *save = NULL;
