@@ -60,14 +60,14 @@ Declaramos que compreendemos completamente o funcionamento de todas as component
 mesmo as que foram desenvolvidas com o apoio das ferramentas de IA listadas acima.
 
 
-"Nós, abaixo assinados, Vasco Capucho, n.º 114522, Rodrigo Baptista, n.º 114851, declaramos, sob compromisso de honra, 
+Nós, abaixo assinados, Vasco Capucho, n.º 114522, Rodrigo Baptista, n.º 114851, declaramos, sob compromisso de honra, 
 que o projeto de Redes de Computadores, resultou da participação ativa de todos os elementos do grupo.
   Os contributos individuais foram:
     Vasco Capucho – foram discutidas as ideias, e as mesmas foram implementadas, somente com a participacao
     de ambos os elementos do grupo. Ambos contribuimos de igual forma. 
     Rodrigo Baptista – foram discutidas as ideias, e as mesmas foram implementadas, somente com a participacao
     de ambos os elementos do grupo. Ambos contribuimos de igual forma. 
-Declaramos que o trabalho é original e respeita as normas académicas em vigor."
+Declaramos que o trabalho é original e respeita as normas académicas em vigor.
 
 Lisboa, 03/12/2026: 22:08
 Assinaturas
